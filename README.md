@@ -1,31 +1,39 @@
 # Gemini Chatbot
 
-React ve Gemini API kullanılarak geliştirilmiş basit bir AI chatbot uygulaması.
+React, Vite ve Google Gemini API kullanılarak geliştirilmiş güvenli ve modern bir AI chatbot uygulaması.
 
-# Özellikler
+🔗 **Canlı Demo:** [gemini-chatbot-beta-cyan.vercel.app](https://gemini-chatbot-beta-cyan.vercel.app/)
+
+
+## Özellikler
 - Google Gemini API entegrasyonu
+- Vercel Serverless Functions ile güvenli backend (API anahtarı gizli tutulur)
 - React ile dinamik sohbet arayüzü
-- Markdown desteği
-- Axios ile API istekleri
-- Vercel Serverless Functions ile backend
+- Markdown yanıt desteği
+- Axios ile asenkron API istekleri
 
-# Kurulum
+## Kurulum
 
+1. Bağımlılıkları yükleyin:
 ```bash
 npm install
-npm run dev
 ```
 
-.env.local dosyasına Gemini API key ekleyin:
-
+2. Kök dizinde `.env.local` dosyası oluşturup Gemini API anahtarınızı ekleyin:
 ```env
 GEMINI_API_KEY=your_api_key
 ```
 
-# Teknolojiler
+3. Hem frontend hem de serverless API fonksiyonlarını yerel ortamda çalıştırın:
+```bash
+npx vercel dev
+```
+
+## Teknolojiler
 - React
 - Vite
-- Google Gemini API
+- Google Gemini API (`@google/genai`)
+- Vercel Serverless Functions
 - Axios
 - Tailwind CSS
 - React Markdown

@@ -5,6 +5,8 @@ import { Chatbot } from './components/Chatbot';
 import User from './components/User';
 import { useGemini } from './hooks/useGemini';
 
+const MAX_CHAR = 500;
+
 function App() {
   const [userInput, setUserInput] = useState('');
 
@@ -35,29 +37,14 @@ async function handleChat(event) {
     ]);
   } catch (error) {
     console.error('Chat error:', error);
+    const errorMessage =
+      error.response?.data?.error || 'Bir hata oluştu. Lütfen tekrar deneyin.';
+
     setMessages((prev) => [
       ...prev,
-      { role: 'ai', text: 'Bir hata oluştu. Lütfen tekrar deneyin.' },
+      { role: 'ai', text: errorMessage },
     ]);
   }
-
-  /*
-  sendMessage(message)
-  .then((response) => {
-    setMessages((prev) => [
-      ...prev,
-      { role: 'ai', text: response },
-    ]);
-  })
-  .catch((error) => {
-    console.error(error);
-
-    setMessages((prev) => [
-      ...prev,
-      { role: 'ai', text: 'Bir hata oluştu. Lütfen tekrar deneyin.' },
-    ]);
-  });
-  */
 }
 
 
@@ -72,7 +59,7 @@ async function handleChat(event) {
         {/* Heading */}
         <div className="flex flex-col space-y-1.5 pb-6">
           <h2 className="font-semibold text-lg tracking-tight">Chatbot</h2>
-          <p className="text-sm text-[#6b7280] leading-3">AI Assistant | Gemini 3.8 Flash</p>
+          <p className="text-sm text-[#6b7280] leading-3">AI Assistant | Gemini 3.5 Flash Lite</p>
         </div>
 
         {/* Chat container */}
@@ -92,11 +79,12 @@ async function handleChat(event) {
           </div>
         </div>
         {/*input box */}
-        <div className="flex items-center pt-0">
+        <div className="flex flex-col pt-0">
           <form
             onSubmit={handleChat}
             className="flex items-center justify-center w-full space-x-2">
             <input
+              maxLength={MAX_CHAR}
               className="flex h-10 w-full rounded-md border border-[#e5e7eb] px-3 py-2 text-sm placeholder-[#6b7280] focus:outline-none focus:ring-2 focus:ring-[#9ca3af] disabled:cursor-not-allowed disabled:opacity-50 text-[#030712] focus-visible:ring-offset-2"
               placeholder="Message Gemini"
               value={userInput}
@@ -104,12 +92,15 @@ async function handleChat(event) {
             />
             <button
               type="submit"
-              disabled={loading || !userInput.trim()}
+              disabled={loading || !userInput.trim() || userInput.length > MAX_CHAR}
               className="inline-flex items-center justify-center rounded-md text-sm font-medium text-[#f9fafb] disabled:pointer-events-none disabled:opacity-50 bg-black hover:bg-[#111827E6] h-10 px-4 py-2"
             >
               Send
             </button>
           </form>
+          <span className="text-[11px] text-gray-400 text-right mt-1">
+            {userInput.length} / {MAX_CHAR}
+          </span>
         </div>
       </div>
     </div>
