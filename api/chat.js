@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from '@google/genai';
 
 const ai = new GoogleGenAI({
@@ -7,30 +6,21 @@ const ai = new GoogleGenAI({
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({
-      error: 'Method not allowed',
-    });
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const { message } = req.body || {};
 
   if (typeof message !== 'string' || !message.trim()) {
-    return res.status(400).json({
-      error: 'Geçerli bir mesaj gönderin.',
-    });
-  }
-  if (message.length > 100) {
-    return res.status(400).json({
-      error: 'Mesaj en fazla 100 karakter olabilir.',
-    });
+    return res.status(400).json({ error: 'Geçerli bir mesaj gönderin.' });
   }
 
   try {
     const result = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-2.5-flash',
       contents: message,
       config: {
-        maxOutputTokens: 100,
+        maxOutputTokens: 1024,
       },
     });
 
@@ -39,9 +29,8 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('Gemini API Error:', error);
-
     return res.status(500).json({
-      error: 'AI yanıtı alınamadı.',
+      error: error.message || 'AI yanıtı alınamadı.',
     });
   }
 }
